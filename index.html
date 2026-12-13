@@ -304,6 +304,11 @@
               </div>
 
               <div>
+                <label class="label">رقم البوابة</label>
+                <input id="gate_number" class="inp required-field" type="text" placeholder="رقم البوابة">
+              </div>
+
+              <div>
                 <label class="label">نوع الطائرة</label>
                 <input id="aircraft_type" type="hidden" value="" class="required-field">
                 <div id="aircraftSelect" class="select-wrap">
@@ -333,7 +338,7 @@
                 </div>
               </div>
               
-              <div>
+              <div class="col-span-1 sm:col-span-2">
                 <label class="label">وجهة الرحلة (دولة القدوم أو المغادرة)</label>
                 <input id="destination" class="inp required-field" type="text" placeholder="الوجهة">
               </div>
@@ -531,7 +536,7 @@
     }
 
     const LABELS = {
-      flight_number: "رقم الرحلة",
+      flight_number: "رقم الرحلة", gate_number: "رقم البوابة",
       flight_date: "تاريخ الرحلة", aircraft_type: "نوع الطائرة", flight_direction: "قدوم/مغادرة",
       destination: "وجهة الرحلة", start_time: "توقيت بدء الرحلة", end_time: "توقيت انتهاء الرحلة", 
       pax_count: "عدد الركاب", cancellations_count: "عدد حالات إلغاء السفر", lost_and_found: "المفقودات", airport_officer: "اسم ضابط المطار", 
@@ -589,7 +594,8 @@
                   <td class="k">قدوم/مغادرة</td><td class="v"><span class="pdfAutoFix">${escapeHtml(d.flight_direction)}</span></td>
                 </tr>
                 <tr>
-                  <td class="k">وجهة الرحلة</td><td class="v" colspan="3"><span class="pdfAutoFix">${escapeHtml(d.destination)}</span></td>
+                  <td class="k">وجهة الرحلة</td><td class="v"><span class="pdfAutoFix">${escapeHtml(d.destination)}</span></td>
+                  <td class="k">رقم البوابة</td><td class="v"><span class="pdfAutoFix">${escapeHtml(d.gate_number)}</span></td>
                 </tr>
                 <tr>
                   <td class="k">توقيت البدء</td><td class="v" style="direction:ltr; text-align:right;"><span class="pdfAutoFix">${escapeHtml(d.start_time)}</span></td>
